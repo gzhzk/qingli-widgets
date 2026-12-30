@@ -9,7 +9,7 @@
 - CI 在 Ubuntu 跑 Lua 5.1 与 Python 打包测试，在 Windows 跑 Python 打包与 ZIP 升级测试；测试不读取真实设置、天气 Key 或坐标。
 - 时间相关逻辑由假时钟固定，测试不等待真实的 15 分钟/1 小时周期，也不访问真实定位或天气接口。
 
-0.2.0 发布候选的正式放行检查见 [RELEASE-CHECKLIST.md](RELEASE-CHECKLIST.md)；本文件保留通用的自动与手动检查步骤。
+0.2.0 的发布验收清单、本次实际验证范围与未覆盖项见 [RELEASE-CHECKLIST.md](RELEASE-CHECKLIST.md)；本文件保留通用的自动与手动检查步骤。
 
 ## 真实 Rainmeter 环境（尚未全面执行）
 

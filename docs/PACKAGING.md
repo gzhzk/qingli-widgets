@@ -6,4 +6,4 @@
 
 官方包创建后核对rmskin.ini、完整包内文件和官方格式尾部，计算SHA256；不要改写已生成包内内容。源码有变化时从独立的干净皮肤副本重新使用官方打包器生成，不能手工拼装 .rmskin。真实安装/升级与静态包检查分开记录。
 
-0.2.0 目前只有发布候选 ZIP；必须先按 `RELEASE-CHECKLIST.md` 完成真实 Rainmeter 验收，再使用上述设置生成正式 `.rmskin` 并从干净副本重新核对包内容。
+0.2.0 的官方 `.rmskin` 已按上述设置由官方 Skin Packager 4.5.28.3936 生成。发布前核对 `RMSKIN.ini`、Merge skins/Do nothing、无 layout、无用户配置、ZIP CRC、官方尾部格式和 SHA256；真实官方安装器的独立全新安装/升级及其他环境范围见 `RELEASE-CHECKLIST.md` 与 `../VALIDATION.md`。

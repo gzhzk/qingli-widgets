@@ -1,7 +1,7 @@
 {
   "preparation_id": "Qingli-v0.2.0",
-  "prepared_date": "2026-12-30",
-  "state": "release-candidate",
+  "prepared_date": "2026-12-31",
+  "state": "release",
   "skin_metadata_version": "0.2.0",
   "upstream": {
     "author": "Creewick",
@@ -35,7 +35,8 @@
     }
   },
   "documentation": "Current public documentation replaces internal delivery records; known derivative changes retained in CHANGELOG.md.",
-  "runtime_verified_in_this_preparation": false,
+  "runtime_verified_in_this_preparation": true,
+  "runtime_verification_scope": "Local portable Rainmeter 4.5.28.3936 installation migration and user-confirmed display/interaction smoke check; full environment matrix remains documented in VALIDATION.md.",
   "qweather_v7_migrated": false,
   "third_party_records": [
     "Qingli/METEOCONS-SOURCES.json",
@@ -49,21 +50,23 @@
     "trademark_clearance": "not-completed"
   },
   "metadata_changes": "Three INI names, version 0.2.0, adaptation credit; Start loading label.",
-  "installer_rmskin_created": false,
-  "published": false,
+  "installer_rmskin_created": true,
+  "published": true,
   "rmskin_policy": {
     "MergeSkins": 1,
     "after_install": "Do nothing",
     "VariablesFiles": "",
     "mutable_files_in_payload": false
   },
-  "official_packager_version": null,
+  "official_packager_version": "4.5.28.3936",
   "publication": {
     "repository": "gzhzk/qingli-widgets",
     "visibility": "public",
     "source_only": false,
-    "installer_release_published": false,
-    "release_tag": null,
-    "release_date": null
+    "installer_release_published": true,
+    "release_tag": "v0.2.0",
+    "release_date": "2026-12-31",
+    "rmskin_asset": "Qingli-v0.2.0.rmskin",
+    "rmskin_sha256": "3d73b84b9f8148ca81e5e9a0bcabe78b7ab57dd4f87ad67207be6ba65bbe85f9"
   }
 }

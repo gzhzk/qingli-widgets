@@ -2,7 +2,7 @@
 
 - 基线：`v0.1.0-beta.2`，提交 `ff610f891f02a99b8968ddf6b96a3bcf8bd70931`
 - 源码工作副本：`/home/kai/workspace/qingli-widgets`（Ubuntu WSL2，`main` 分支）
-- 状态：M1/M2 已完成并合并到 `main`，主分支首次 CI（Linux/Windows）通过；0.2.0 发布候选已准备，真实 Rainmeter 实机验收仍待执行
+- 状态：M1/M2 已完成并合并到 `main`，主分支 CI（Linux/Windows）通过；0.2.0 已发布，完整环境矩阵的后续验收见发布验收清单
 - 原则：保持默认无 Key、简洁卡片、离线农历、隐私可解释；不引入必须常驻的第三方服务
 
 ## 优先级总览

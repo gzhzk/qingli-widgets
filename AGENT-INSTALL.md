@@ -1,8 +1,6 @@
 # 供 Agent 使用的安装说明
 
-适用于用户明确要求安装或升级晴历的 Windows 电脑。固定版本：**0.2.0（发布候选）**；唯一项目来源：[gzhzk/qingli-widgets](https://github.com/gzhzk/qingli-widgets)。
-
-> **发布候选状态：** 0.2.0 尚未创建 GitHub Release，下方固定版本 URL 在发布前不可用。完成真实 Rainmeter 实机验收并创建 Release 后再使用本指南；当前公开版本为 `0.1.0-beta.2`。
+适用于用户明确要求安装或升级晴历的 Windows 电脑。固定版本：**0.2.0**；唯一项目来源：[gzhzk/qingli-widgets](https://github.com/gzhzk/qingli-widgets)。
 
 ## 安装原则
 
@@ -98,6 +96,6 @@ Qingli/@Resources/Refined/QWeather.local.json
 
 ## 已知范围
 
-这是 0.2.0 发布候选。已做包内容/隐私检查、离线 Lua 回归测试、CI 及合成目录安装升级测试；这些不等于所有电脑上的官方安装器、DPI 和天气联网均已实装验证，发布前仍需完成真实 Rainmeter 验收。和风天气的城市 v7 接口已有弃用提示，默认使用 Open-Meteo。
+这是 0.2.0 正式版。已做包内容/隐私检查、27 项离线 Lua 回归测试、15 项 Python/安装升级测试、CI，以及便携 Rainmeter 上的安装迁移和界面烟雾检查；官方 `.rmskin` 的独立全新安装、其他 DPI 和天气联网环境仍未全面验证。和风天气的城市 v7 接口已有弃用提示，默认使用 Open-Meteo。
 
 许可证和上游署名见 [README](README.md) 与 [ATTRIBUTION](ATTRIBUTION.md)。

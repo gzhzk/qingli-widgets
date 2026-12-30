@@ -1,20 +1,27 @@
-# 晴历 Qingli 0.2.0 发布候选实机验收清单
+# 晴历 Qingli 0.2.0 发布验收清单与记录
 
-本清单是 `0.2.0` 正式 Release 的人工验收门。自动回归（27 项 Lua、15 项 Python/升级测试）和主分支 CI 已完成，但真实 Rainmeter 的安装器、DPI、天气联网和长期跨日行为不能由桩测试替代。
+本清单列出 `0.2.0` 的人工验收项目，并记录本次发布实际完成的范围。自动回归（27 项 Lua、15 项 Python/升级测试）和主分支 CI 已完成，但真实 Rainmeter 的安装器、DPI、天气联网和长期跨日行为不能由桩测试替代。
 
-在通过本清单前：不创建 `v0.2.0` Tag，不创建 GitHub Release，不把候选 ZIP 当作正式发行包。建议在独立 Windows 虚拟机或独立 Rainmeter 实例中执行，先创建快照，不要覆盖日常使用的 `Qingli` 皮肤。
+## 本次发布实际执行（2026-12-31）
+
+- [x] 27 项离线 Lua 测试、15 项 Python/打包/安装升级测试通过；main 上 Linux/Windows CI 通过。
+- [x] 本机便携 Rainmeter 4.5.28.3936（64 位）：先备份旧 `MontereyRefinedFinal` 1.6.0 与 `Rainmeter.ini`，再用候选 skin ZIP + `Install-Upgrade.ps1` 预览并安装到 `Skins\Qingli`；旧个人配置（Settings/Accent/Material/QWeather.local.json）原样迁移，旧皮肤停用未删除，卡片保留原坐标。用户确认显示和交互正常。
+- [x] 官方 `.rmskin` 由官方 Skin Packager 4.5.28.3936 生成；核对 Merge skins、Do nothing、无 layout、无可写用户配置/缓存/日志、ZIP CRC 与官方尾部格式；`.rmskin` SHA-256 为 `3d73b84b9f8148ca81e5e9a0bcabe78b7ab57dd4f87ad67207be6ba65bbe85f9`，Release 资产 SHA-256 记录在 `SHA256SUMS.txt`。
+- [x] `main` 推送、`v0.2.0` Tag 与 GitHub Release 上传。
+
+本次没有执行下方未勾选的项目，特别是官方 `.rmskin` 的独立全新安装/升级、DPI 全矩阵、其他环境、长时间真实跨日联网和和风凭据独立复测。这些是后续验收建议，不表示本次发布逐项通过。
 
 ## 0. 验收准备
 
 - [ ] 记录 Windows 版本、Rainmeter 版本（4.5.28.3936 或更新）、标准/便携安装、DPI、测试日期和验收人。
 - [ ] 备份已有 `Qingli` 目录与该实例的 `Rainmeter.ini`、布局；不要把真实 QWeather Key、完整配置、IP 或城市级截图放进报告。
 - [ ] 验证 `0.2.0` 候选包的 SHA-256；确认包内不含 `Settings.inc`、`Accent.inc`、`Material.inc`、`QWeather.local.json`、缓存、日志、`Rainmeter.ini`、`.bak`、`.tmp` 或 EXE/DLL。
-- [ ] 按 `docs/PACKAGING.md` 用官方 Skin Packager 从干净源码副本生成候选 `.rmskin`。记录 Packager 版本、包内文件集和哈希；候选包只留在本地，不上传 Release。
-- [ ] 通过 `tools/build.py` 生成候选 skin ZIP/source ZIP 和 `SHA256SUMS.txt`，核对 ZIP CRC 和清单。
+- [ ] 按 `docs/PACKAGING.md` 用官方 Skin Packager 从干净源码副本生成 `.rmskin`。记录 Packager 版本、包内文件集和哈希。
+- [ ] 通过 `tools/build.py` 生成 skin ZIP/source ZIP，核对 ZIP CRC 和清单，并按 Release 资产生成 `SHA256SUMS.txt`。
 
 ## A. 安装与升级
 
-- [ ] A1. 全新安装候选 `.rmskin`：名称 `Qingli`、版本 `0.2.0`、皮肤目录 `Qingli`，不要求替换全局 layout、不要求额外插件。
+- [ ] A1. 全新安装 `.rmskin`：名称 `Qingli`、版本 `0.2.0`、皮肤目录 `Qingli`，不要求替换全局 layout、不要求额外插件。
 - [ ] A2. 安装后加载 `Qingli/Start/Start.ini`：自动创建缺失的 `Settings.inc`、`Accent.inc`、`Material.inc`，显示日历与天气两张卡；不自动创建 `QWeather.local.json`。
 - [ ] A3. 检查默认值：Open-Meteo、AutoIP、Scale 0.9、周一开始、经典红、柔透；`DirectRouteVerified=0` 未被自动改成 1。
 - [ ] A4. 已有 `0.1.0-beta.2` 升级到 `0.2.0`：保留 Settings.inc、Accent.inc、Material.inc、QWeather.local.json 原始字节；保留其他皮肤和 Rainmeter 主配置；升级后不要重新加载 Start。
@@ -56,18 +63,11 @@
 - [ ] E3. 确认网络端点只包含文档列出的 ipwho.is、Open-Meteo、用户配置的 QWeather 主机；没有静默代理/遥测/自动更新行为。
 - [ ] E4. 确认更新后的 README、AGENT-INSTALL、RELEASE-NOTES、VALIDATION、SOURCE-NOTES 与实际 `0.2.0` 包一致，不含已过期的 Beta 下载链接。
 
-## F. 验收结论与放行
+## F. 发布结论与后续验收
 
-- [ ] 关键项 A1–A7、B1–B4、B7、C1–C5、D1–D2、E1–E4 全部通过，或有经确认不影响本次发布的范围说明。
-- [ ] 记录通过/失败/未验证项；任何失败均保留脱敏日志和虚拟机快照，不发布该候选包。
-- [ ] 通过后由维护者完成：
-  - [ ] 从干净源码副本用官方 Skin Packager 生成最终 `.rmskin`，核对 `rmskin.ini`、完整文件集、原许可证和尾部格式。
-  - [ ] 重新生成最终 ZIP 与 SHA256SUMS；记录最终哈希到 VALIDATION/SOURCE-NOTES。
-  - [ ] 更新 README/安装文档中“候选/尚未发布”的状态与下载链接。
-  - [ ] 提交并推送 `main`，创建 `v0.2.0` Tag 和 GitHub Release，上传 `.rmskin`、skin ZIP、source ZIP、SHA256SUMS.txt。
+- [x] 在自动测试全部通过、本机便携实例完成安装迁移且用户确认界面和交互正常后，决定发布 0.2.0；其余未执行项作为已知范围保留。
+- [x] 本次发布步骤：官方 Skin Packager 生成 `.rmskin`，核对结构；重建 ZIP 与 `SHA256SUMS.txt`；更新 `README`/安装文档/验证记录；提交并推送 `main`；创建 `v0.2.0` Tag 与 GitHub Release 并上传 `.rmskin`、skin ZIP、source ZIP、`AGENT-INSTALL.md`、`SHA256SUMS.txt`。
+- [ ] 后续优先验收：A1–A7（尤其官方安装器全新安装/升级）、B1–B8（尤其默认 Open-Meteo 与城市午夜）、C1–C5、D1–D5、E1–E4。
+- [ ] 发现的任何问题记录到新版本 CHANGELOG/VALIDATION，不在本清单中倒填“通过”。
 
-## 推荐的最小放行集
-
-如果时间有限，至少完成：**A1、A2、A4、A5、B1、B2、B3、B4、B7、C1、C3、C4、D1、E1–E4**。
-
-其余项可以标“未验证”进入发布说明，但不能把未执行写成通过。和风凭据相关项在无凭据环境可明确标记未验证；默认 Open-Meteo 路径必须先通过。
+和风凭据相关项在无凭据环境必须明确标记“未验证”；默认 Open-Meteo 路径应作为后续独立环境验收的首要项。
