@@ -1,4 +1,4 @@
-晴历 Qingli 0.1.0-beta.2 — Beta 预览版
+晴历 Qingli 0.2.0 — 发布候选
 基于 Creewick 的 MontereyRainmeter，沿用 CC BY-NC-SA 4.0；天气及定位图标分别保留 MIT 许可证。
 
 全新安装：使用官方 Rainmeter 打开 .rmskin，确认皮肤根目录为 Qingli。安装后在管理窗口加载 Qingli/Start/Start.ini；它先创建缺失的 Settings.inc、Accent.inc、Material.inc，再显示日历和天气两张卡片。
@@ -10,6 +10,6 @@
 默认 OpenMeteo、AutoIP、DirectRouteVerified=0、缩放 0.9、经典红与柔透材质。自动定位会访问定位服务，天气查询会发送坐标；手动城市仍需将所选坐标发送给天气服务。项目不修改系统代理、字体、开机启动或其他皮肤。
 和风为可选项：自行在本地填写 @Resources/Refined/QWeather.local.json 并选择 QWeather。该模式调用本地 Windows PowerShell 5.1，城市 v7 接口已有弃用提示，本版未迁移；不要分享个人 Key。
 
-本 Beta 已做文件核验、初始化和合成目录安装升级测试，尚未全面验证所有实际安装、DPI 与网络环境。名称“晴历 / Qingli”商标可用性尚未完成核验。
+本 0.2.0 发布候选已做文件核验、离线 Lua 回归、初始化和合成目录安装升级测试，尚未全面验证所有实际安装、DPI 与网络环境；正式发布前仍需真实 Rainmeter 实机验收。名称“晴历 / Qingli”商标可用性尚未完成核验。
 项目与发布：https://github.com/gzhzk/qingli-widgets
 上游：https://github.com/creewick/MontereyRainmeter

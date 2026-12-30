@@ -9,9 +9,11 @@
 - CI 在 Ubuntu 跑 Lua 5.1 与 Python 打包测试，在 Windows 跑 Python 打包与 ZIP 升级测试；测试不读取真实设置、天气 Key 或坐标。
 - 时间相关逻辑由假时钟固定，测试不等待真实的 15 分钟/1 小时周期，也不访问真实定位或天气接口。
 
+0.2.0 发布候选的正式放行检查见 [RELEASE-CHECKLIST.md](RELEASE-CHECKLIST.md)；本文件保留通用的自动与手动检查步骤。
+
 ## 真实 Rainmeter 环境（尚未全面执行）
 
-本轮做了静态核验和合成文件升级测试；下面是真实Rainmeter运行环境中的待执行步骤，不是通过报告。使用独立官方 Rainmeter 环境，不能覆盖或加载到正在使用的同名皮肤环境。
+以下为真实 Rainmeter 环境的人工检查步骤，不是通过报告。使用独立官方 Rainmeter 环境，不能覆盖或加载到正在使用的同名皮肤环境。
 
 1. 记录 Windows、Rainmeter、PowerShell 版本和DPI；核对程序来源及签名、Skins与配置目录属于独立环境，使用普通用户权限。
 2. 默认 OpenMeteo 下无需 QWeather.local.json。加载 Start/Start.ini，应出现两卡；检查经典红、缩放0.9、六行日历、周一开头、同排农历、温度单位和来源链接。

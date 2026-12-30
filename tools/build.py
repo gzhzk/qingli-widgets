@@ -17,12 +17,14 @@ SCRIPTS = ['Accent.lua', 'Bootstrap.lua', 'Calendar.lua', 'FetchQWeather.ps1', '
 ROOT_FILES = ['README.md', 'AGENT-INSTALL.md', 'LICENSE.txt', 'ATTRIBUTION.md', 'CHANGELOG.md', 'VERSION',
               'SOURCE-NOTES.json', 'VALIDATION.md', 'RELEASE-NOTES.md', '.gitignore', '.gitattributes']
 DOC_FILES = ['FEATURES.md', 'NETWORK-AND-PRIVACY.md', 'QWEATHER.md', 'TESTING.md',
-             'MAINTAINING.md', 'INSTALL-UPGRADE.md', 'PACKAGING.md', 'VM-INSTALL-TEST.md']
+             'MAINTAINING.md', 'INSTALL-UPGRADE.md', 'PACKAGING.md', 'VM-INSTALL-TEST.md',
+             'RELEASE-CHECKLIST.md']
 DEV_FILES = ['tools/build.py', 'tests/test_build.py', 'tests/test_upgrade.py', 'tests/run_lua_tests.lua',
              'tests/lua/framework.lua', 'tests/lua/test_core.lua', 'tests/lua/test_qweather.lua',
              'tests/lua/test_weather.lua', '.github/workflows/ci.yml', 'docs/IMPROVEMENT-PLAN.md']
 PREVIEW_FILES = ['docs/images/calendar.png', 'docs/images/weather.png']
 FIXED_TIME = (2026, 11, 4, 0, 0, 0)
+VERSION_PATTERN = r'(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-beta\.(?:0|[1-9]\d*))?'
 
 def digest(data): return hashlib.sha256(data).hexdigest()
 def decode(data):
@@ -45,9 +47,12 @@ def read_file(path):
         if parent.is_symlink(): raise ValueError('Source directory links are unsupported')
     return path.read_bytes()
 
+def validate_version(version):
+    if not re.fullmatch(VERSION_PATTERN, version):
+        raise ValueError('VERSION must use MAJOR.MINOR.PATCH or MAJOR.MINOR.PATCH-beta.N')
+
 def validate(version, files):
-    if not re.fullmatch(r'\d+\.\d+\.\d+-beta\.\d+', version):
-        raise ValueError('VERSION must use the Beta version sequence')
+    validate_version(version)
     for relative in ['Start/Start.ini', 'Widgets/Calendar/Refined.ini', 'Widgets/Weather/Refined.ini']:
         content = decode(files['Qingli/' + relative])
         if not re.search(r'(?m)^Version=' + re.escape(version) + r'\s*$', content):

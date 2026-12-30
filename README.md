@@ -2,9 +2,9 @@
 
 简洁的 Rainmeter 桌面日历与天气小组件，支持农历、五日天气预报和自定义配色。
 
-当前版本：**0.1.0-beta.2** · Windows / Rainmeter · 仓库名：`qingli-widgets`
+当前源码版本：**0.2.0（发布候选）** · Windows / Rainmeter · 仓库名：`qingli-widgets`
 
-提供 [Beta 安装包](https://github.com/gzhzk/qingli-widgets/releases/tag/v0.1.0-beta.2)，也支持源码安装。需要 Agent 帮忙安装时，请让它阅读 [AGENT-INSTALL.md](AGENT-INSTALL.md)。
+0.2.0 已完成自动回归测试，正在等待真实 Rainmeter 实机验收；验收通过前不会创建该版本的 GitHub Release。当前公开可用的安装包仍是 [0.1.0-beta.2](https://github.com/gzhzk/qingli-widgets/releases/tag/v0.1.0-beta.2)，也支持源码安装。需要 Agent 帮忙安装时，请让它阅读 [AGENT-INSTALL.md](AGENT-INSTALL.md)。
 
 ## 预览
 
@@ -33,7 +33,7 @@
 
 ### 使用安装包
 
-从 [Release 页面](https://github.com/gzhzk/qingli-widgets/releases/tag/v0.1.0-beta.2) 下载 `.rmskin` 和 `SHA256SUMS.txt`，使用 PowerShell 的 `Get-FileHash -Algorithm SHA256` 核对安装包校验值，再双击交给官方 Rainmeter 安装器安装。
+从 [Release 页面](https://github.com/gzhzk/qingli-widgets/releases) 下载当前公开版本的 `.rmskin` 和 `SHA256SUMS.txt`，使用 PowerShell 的 `Get-FileHash -Algorithm SHA256` 核对安装包校验值，再双击交给官方 Rainmeter 安装器安装。0.2.0 发布前请使用当前公开版本；0.2.0 的 `.rmskin` 尚未生成或上传。
 
 首次安装后，在管理 Rainmeter 中加载 `Qingli/Start/Start.ini`。安装包不会自动加载皮肤或套用全局布局；升级前先备份设置和布局，安装器可能重启 Rainmeter。已有用户请同时阅读下方“升级与保留设置”，升级时不要重新加载 Start。
 
@@ -153,3 +153,5 @@ lua5.1 tests/run_lua_tests.lua
 ```
 
 Windows 上可使用等价的 Lua 5.1 可执行文件；ZIP 安装升级测试需要 Windows PowerShell，在非 Windows 环境会自动跳过。
+
+0.2.0 发布候选的实机验收步骤见 [发布前验收清单](docs/RELEASE-CHECKLIST.md)。

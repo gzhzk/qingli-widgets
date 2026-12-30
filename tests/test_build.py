@@ -48,7 +48,14 @@ class BuildTests(unittest.TestCase):
         files = {rel: builder.read_file(ROOT / rel) for rel in
                  ['Qingli/' + name for name in builder.skin_files()] + builder.ROOT_FILES +
                  ['docs/' + name for name in builder.DOC_FILES] + builder.DEV_FILES + ['tools/Install-Upgrade.ps1']}
-        with self.assertRaises(ValueError): builder.validate('0.1.0-beta.99', files)
+        with self.assertRaises(ValueError): builder.validate('0.2.99', files)
+
+    def test_version_validation_accepts_stable_and_beta_sequences(self):
+        for version in ('0.2.0', '1.0.0', '0.1.0-beta.2', '12.34.56-beta.10'):
+            builder.validate_version(version)
+        for version in ('0.2', 'v0.2.0', '0.2.0-rc.1', '0.2.0-beta', '01.2.3'):
+            with self.assertRaises(ValueError):
+                builder.validate_version(version)
 
     def test_output_cannot_replace_source_root(self):
         with self.assertRaises(ValueError): builder.build(ROOT)

@@ -32,10 +32,10 @@
   "ICON-SOURCE.txt": "28ecc36b3a2ea75ddf6327728ae7ed88c1ca0673c8395b3c89d5c945fe5a4bc1",
   "LICENSE.txt": "afb565e9ccdfcb775f8325db5d063d49b4bbd94da473798d812ce62053cc19b1",
   "METEOCONS-SOURCES.json": "624df5e181a3009e47fff57f95a8df7f9f3d144ff777acef645a417fa87c8c3a",
-  "README.txt": "934d7fbd3c82d02de9634c0938cc1536cd415f7188516111b3166d57cbb49e61",
-  "Start/Start.ini": "5c78ca15487cd16e0dbf60e51cc80ea5d792b168b418604b66c250d44fcdfe58",
+  "README.txt": "a411fce69d7e9ca336785b620c91ec5092c6137c58747ac3e4d4c3584d759cb8",
+  "Start/Start.ini": "48abdbc489d5be521109c7b0d5dfb28013cddb355008fe6c0c3869fb7b602eb3",
   "THIRD-PARTY-METEOCONS-LICENSE.txt": "2c7646145091766e97569d338a2266684c2c9e5fa7093764ef2d2dd620825c08",
   "THIRD-PARTY-PHOSPHOR-LICENSE.txt": "b5b1f1da112d18ea2147decfd48ddc1bf2b5aeb6c265381579340e95b15a2bb2",
-  "Widgets/Calendar/Refined.ini": "4bd67a4e03aeb8d674664f2d3cb2e5660788dcc952bddfd4d2f66eb5a22dfeca",
-  "Widgets/Weather/Refined.ini": "8573097a88a642cc0efc15e5dbe79f299662cfef1eb21c0ce2b99abacc5a2a93"
+  "Widgets/Calendar/Refined.ini": "2f61f4146256c0eef8c8a3bab79ae8702884ed49b0e821611b89e45b142da89b",
+  "Widgets/Weather/Refined.ini": "1b7a7113169a235029bbc1761b101cf6cc009b355a26d6f451c9708c900554df"
 }
