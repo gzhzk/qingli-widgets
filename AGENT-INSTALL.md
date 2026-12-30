@@ -72,7 +72,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Install preview failed.' }
 if ($LASTEXITCODE -ne 0) { throw 'Installation failed. Keep backups and inspect locally.' }
 ```
 
-`Bypass` 仅作用于本次子进程。脚本验证皮肤文件清单与哈希，拒绝路径逃逸、链接及不支持的文件；只复制受管理文件，更新前将旧代码备份到 `Qingli/@UpgradeBackup/`，不会删除额外用户文件。它不会启动、关闭或刷新 Rainmeter。
+`Bypass` 仅作用于本次子进程。脚本验证皮肤文件清单与哈希，拒绝路径逃逸、链接及不支持的文件；只复制受管理文件，更新前将旧代码备份到 `Qingli/@UpgradeBackup/`，不会删除额外用户文件。它不会启动、关闭或刷新 Rainmeter。若应用过程中遇到文件占用、权限或磁盘错误，脚本会按本次已执行的步骤自动恢复旧文件并移除本次新建内容，再返回失败；若回滚也未完成，会打印需要人工检查的路径。
 
 必须保留这些个人文件原字节：
 

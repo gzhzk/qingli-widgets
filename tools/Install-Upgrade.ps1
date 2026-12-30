@@ -125,19 +125,80 @@ try {
     Write-Output 'Existing QWeather.local.json and files absent from the package are never removed or overwritten.'
     if (-not $Apply) { Write-Output 'PREVIEW ONLY. No files were written. Use -Apply after reviewing the destination.'; exit 0 }
 
-    # All validation finishes before the first destination mutation.
+    # All validation finishes before the first destination mutation. Keep a
+    # per-file undo record so a mid-apply error (locked file, disk full, ACL)
+    # cannot leave a mixed old/new installation.
     $backupRoot = Join-Path $destination ('@UpgradeBackup\' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fffffff') + '-' + [Guid]::NewGuid().ToString('N'))
-    foreach ($item in $plan) {
-        if ($item.Action -eq 'Preserve' -or $item.Action -eq 'Unchanged') { continue }
-        Assert-NoReparseChain $item.Target
-        if ($item.Action -eq 'Update') {
-            $backup = Join-Path $backupRoot $item.Relative.Replace('/', '\')
-            Assert-NoReparseChain $backup
-            $null = New-Item -ItemType Directory -Path ([IO.Path]::GetDirectoryName($backup)) -Force
-            Copy-Item -LiteralPath $item.Target -Destination $backup -ErrorAction Stop
+    $applied = New-Object 'Collections.Generic.List[object]'
+    $createdDirectories = New-Object 'Collections.Generic.List[string]'
+    try {
+        foreach ($item in $plan) {
+            if ($item.Action -eq 'Preserve' -or $item.Action -eq 'Unchanged') { continue }
+            Assert-NoReparseChain $item.Target
+            $backupPath = $null
+            if ($item.Action -eq 'Update') {
+                $backupPath = Join-Path $backupRoot $item.Relative.Replace('/', '\')
+                Assert-NoReparseChain $backupPath
+                $null = New-Item -ItemType Directory -Path ([IO.Path]::GetDirectoryName($backupPath)) -Force
+                Copy-Item -LiteralPath $item.Target -Destination $backupPath -ErrorAction Stop
+            }
+            [void]$applied.Add([pscustomobject]@{ Action=$item.Action; Target=$item.Target; Backup=$backupPath })
+
+            $targetDirectory = [IO.Path]::GetDirectoryName($item.Target)
+            $missingDirectories = New-Object 'Collections.Generic.List[string]'
+            $cursor = $targetDirectory
+            while ($cursor -and -not (Test-Path -LiteralPath $cursor)) {
+                $insideDestination = $cursor.Equals($destination, [StringComparison]::OrdinalIgnoreCase) -or
+                    $cursor.StartsWith($destination + '\', [StringComparison]::OrdinalIgnoreCase)
+                if (-not $insideDestination) { throw 'A destination directory escaped Qingli.' }
+                $missingDirectories.Insert(0, $cursor)
+                $cursor = [IO.Path]::GetDirectoryName($cursor)
+            }
+            foreach ($directory in $missingDirectories) {
+                if (-not ($createdDirectories -contains $directory)) { $createdDirectories.Add($directory) }
+            }
+            $null = New-Item -ItemType Directory -Path $targetDirectory -Force -ErrorAction Stop
+            Copy-Item -LiteralPath $item.Source -Destination $item.Target -Force -ErrorAction Stop
         }
-        $null = New-Item -ItemType Directory -Path ([IO.Path]::GetDirectoryName($item.Target)) -Force
-        Copy-Item -LiteralPath $item.Source -Destination $item.Target -Force -ErrorAction Stop
+    } catch {
+        $applyError = $_.Exception.Message
+        $rollbackErrors = New-Object 'Collections.Generic.List[string]'
+        for ($i = $applied.Count - 1; $i -ge 0; $i--) {
+            $entry = $applied[$i]
+            try {
+                if ($entry.Action -eq 'Update') {
+                    try {
+                        Copy-Item -LiteralPath $entry.Backup -Destination $entry.Target -Force -ErrorAction Stop
+                    } catch {
+                        # The failed copy may have left the original target untouched.
+                        # Treat it as restored only when its bytes already match the backup.
+                        if (-not (Test-Path -LiteralPath $entry.Target -PathType Leaf) -or
+                            (Get-Sha256 $entry.Target) -ne (Get-Sha256 $entry.Backup)) { throw }
+                    }
+                } elseif (Test-Path -LiteralPath $entry.Target) {
+                    Remove-Item -LiteralPath $entry.Target -Force -ErrorAction Stop
+                }
+            } catch {
+                $rollbackErrors.Add($entry.Target + ': ' + $_.Exception.Message)
+            }
+        }
+        if (Test-Path -LiteralPath $backupRoot) {
+            try { Remove-Item -LiteralPath $backupRoot -Recurse -Force -ErrorAction Stop }
+            catch { $rollbackErrors.Add($backupRoot + ': ' + $_.Exception.Message) }
+        }
+        foreach ($directory in ($createdDirectories | Sort-Object Length -Descending)) {
+            if (-not (Test-Path -LiteralPath $directory -PathType Container)) { continue }
+            try { Remove-Item -LiteralPath $directory -Force -ErrorAction Stop }
+            catch { $rollbackErrors.Add($directory + ': ' + $_.Exception.Message) }
+        }
+        if ($rollbackErrors.Count -eq 0) {
+            Write-Output 'ROLLED BACK. The destination was restored to its pre-apply files and directories.'
+        } else {
+            Write-Output 'ROLLBACK INCOMPLETE. Review these paths before continuing:'
+            foreach ($message in $rollbackErrors) { Write-Output ('  ' + $message) }
+        }
+        Write-Error ('Apply failed: ' + $applyError) -ErrorAction Continue
+        exit 1
     }
     Write-Output 'APPLIED. Rainmeter was not started, stopped, refreshed, or reconfigured.'
 } catch {

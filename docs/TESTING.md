@@ -1,4 +1,15 @@
-# 独立环境验收清单（尚未执行）
+# 测试与独立环境验收清单
+
+## 自动回归（不启动 Rainmeter）
+
+在仓库根目录运行：
+
+- `python -m unittest discover -s tests -v`：检查白名单打包、确定性压缩包、ZIP 安装升级和失败回滚。升级脚本测试只在有 Windows PowerShell 时运行。
+- `lua5.1 tests/run_lua_tests.lua`：使用假时钟、假 `SKIN` 和假缓存，在离线下检查日期/时区、JSON、农历、存储、和风数据校验与缓存 TTL、Open-Meteo 缓存续期、跨日、手动刷新和重新定位去重。
+- CI 在 Ubuntu 跑 Lua 5.1 与 Python 打包测试，在 Windows 跑 Python 打包与 ZIP 升级测试；测试不读取真实设置、天气 Key 或坐标。
+- 时间相关逻辑由假时钟固定，测试不等待真实的 15 分钟/1 小时周期，也不访问真实定位或天气接口。
+
+## 真实 Rainmeter 环境（尚未全面执行）
 
 本轮做了静态核验和合成文件升级测试；下面是真实Rainmeter运行环境中的待执行步骤，不是通过报告。使用独立官方 Rainmeter 环境，不能覆盖或加载到正在使用的同名皮肤环境。
 

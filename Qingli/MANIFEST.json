@@ -24,10 +24,11 @@
   "@Resources/Refined/Material.defaults.inc": "89a6e33fce4129b2f3006e1868302d109ded6438bc60e64823fdbc8843cb97ae",
   "@Resources/Refined/Material.lua": "cc3fa5820333e5a3d234aaa00b7958ed9de3733c958af29229707500149f5b3f",
   "@Resources/Refined/QWeather.local.example.json": "4ee2a939aee570dc817d5ff4e3d3f48d77e371adf269dd6c289b60a7e09fc032",
-  "@Resources/Refined/QWeather.lua": "ba7b0b3e76b9f7a7ea6ff669f3f1a5113aac5202b59629a3fb5fa272f4abaa22",
+  "@Resources/Refined/QWeather.lua": "68e7347b124e6b0c8eef5aca537b78d60a34b85d8ff7141c5802fd818468ba5d",
   "@Resources/Refined/Settings.defaults.inc": "e6aaf94211a3c8c9a7e2ce4316ef183adb82f60cf14d3347dd84523eaf1c7707",
   "@Resources/Refined/Storage.lua": "a0a4cabfab33748971596e93f7765675a89f3c4fbf929d067a6c63d8dd0cc31c",
-  "@Resources/Refined/Weather.lua": "06ef2214d512b3524dd1072ec82050a733bf53efe9e859f8e86af2f02debdcd3",
+  "@Resources/Refined/Weather.lua": "65f95a2de149cba3c8565658fac1c16cc9dd4476e0deb8da41ed948a82eabe1d",
+  "@Resources/Refined/WeatherCore.lua": "8cea65464f461210e5ec554a5e4f093754f1a61ae85f8286f030916d05b1db61",
   "ICON-SOURCE.txt": "28ecc36b3a2ea75ddf6327728ae7ed88c1ca0673c8395b3c89d5c945fe5a4bc1",
   "LICENSE.txt": "afb565e9ccdfcb775f8325db5d063d49b4bbd94da473798d812ce62053cc19b1",
   "METEOCONS-SOURCES.json": "624df5e181a3009e47fff57f95a8df7f9f3d144ff777acef645a417fa87c8c3a",
@@ -36,5 +37,5 @@
   "THIRD-PARTY-METEOCONS-LICENSE.txt": "2c7646145091766e97569d338a2266684c2c9e5fa7093764ef2d2dd620825c08",
   "THIRD-PARTY-PHOSPHOR-LICENSE.txt": "b5b1f1da112d18ea2147decfd48ddc1bf2b5aeb6c265381579340e95b15a2bb2",
   "Widgets/Calendar/Refined.ini": "4bd67a4e03aeb8d674664f2d3cb2e5660788dcc952bddfd4d2f66eb5a22dfeca",
-  "Widgets/Weather/Refined.ini": "11cd0247cd64e1dbea839395b8af5549e6f55bd6eef9e568b90bd1afc428f147"
+  "Widgets/Weather/Refined.ini": "8573097a88a642cc0efc15e5dbe79f299662cfef1eb21c0ce2b99abacc5a2a93"
 }

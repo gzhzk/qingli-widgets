@@ -3,6 +3,7 @@
 -- cross-provider fallback. Only validated coordinates enter helper arguments.
 local M = {}
 local function number(n) return type(n)=='number' and n==n and math.abs(n)<10000 end
+local function refreshSeconds(kind) return kind=='current' and 900 or 3600 end
 local function safeText(s)
     if type(s)~='string' or #s==0 or #s>120 then return nil end
     return s:gsub('[%z\1-\31#%[%]]','')
@@ -213,6 +214,10 @@ function M.new(ctx)
         self.key=key;self.loc=loc;self.parts={};self.errors={};self.nextAt={};self.rolloverRequested=false
         self.manualRefresh=false;self.notice=nil;self.noticeUntil=nil
         self:load('current');self:load('daily')
+        for _,kind in ipairs({'current','daily'}) do
+            local part=self.parts[kind]
+            if part then self.nextAt[kind]=part.at+refreshSeconds(kind) end
+        end
         self:tick()
     end
     function self:request(kind,manual)
@@ -223,7 +228,7 @@ function M.new(ctx)
         if self.attemptAt[kind] and now-self.attemptAt[kind]<spacing then
             return false,'cooldown',math.ceil(spacing-(now-self.attemptAt[kind]))
         end
-        self.attemptAt[kind]=now;self.nextAt[kind]=now+(kind=='current' and 900 or 3600)
+        self.attemptAt[kind]=now;self.nextAt[kind]=now+refreshSeconds(kind)
         local lat=string.format('%.2f',self.loc.latitude):gsub(',','.')
         local lon=string.format('%.2f',self.loc.longitude):gsub(',','.')
         local args='-NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "'..ctx.resources..'FetchQWeather.ps1"'
@@ -259,7 +264,7 @@ function M.new(ctx)
         if kind=='daily' and not M.view(nil,{data=data,at=os.time()},os.time()) then self:failed(kind);return end
         local at=os.time();self.parts[kind]={data=data,at=at};self.errors[kind]=nil
         if kind=='daily' then self.rolloverRequested=false end
-        self.nextAt[kind]=at+(kind=='current' and 900 or 3600)
+        self.nextAt[kind]=at+refreshSeconds(kind)
         local saved='{"version":2,"key":'..ctx.quote(self.key)..',"at":'..at..',"data":'..raw..'}'
         local wrote=ctx.storage.write(path(kind),saved)
         if not wrote then ctx.log('QWeather cache save failed; prior backup retained.') end

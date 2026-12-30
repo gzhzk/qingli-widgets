@@ -32,8 +32,17 @@ class BuildTests(unittest.TestCase):
                 self.assertIsNone(archive.testzip())
                 self.assertIn('Qingli/Start/Start.ini', archive.namelist())
                 self.assertIn('tools/Install-Upgrade.ps1', archive.namelist())
+                self.assertIn('Qingli/@Resources/Refined/WeatherCore.lua', archive.namelist())
                 self.assertNotIn('Qingli/@Resources/Refined/QWeather.local.json', archive.namelist())
                 self.assertFalse(any(n.endswith(('.log', '.bak', '.exe', '.dll')) for n in archive.namelist()))
+            source_name = next(name for name in result['files'] if name.endswith('-source.zip'))
+            with zipfile.ZipFile(one / source_name) as archive:
+                self.assertIsNone(archive.testzip())
+                self.assertIn('qingli-widgets/tests/run_lua_tests.lua', archive.namelist())
+                self.assertIn('qingli-widgets/tests/lua/test_weather.lua', archive.namelist())
+                self.assertIn('qingli-widgets/.github/workflows/ci.yml', archive.namelist())
+                self.assertIn('qingli-widgets/docs/IMPROVEMENT-PLAN.md', archive.namelist())
+                self.assertNotIn('qingli-widgets/Qingli/@Resources/Refined/QWeather.local.json', archive.namelist())
 
     def test_version_mismatch_rejected(self):
         files = {rel: builder.read_file(ROOT / rel) for rel in

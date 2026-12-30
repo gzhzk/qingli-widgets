@@ -13,12 +13,14 @@ SKIN = ROOT / 'Qingli'
 ICONS = ['cloudy-night', 'cloudy', 'drizzle', 'fog', 'location', 'night',
          'overcast', 'rain', 'snow', 'sunny', 'thunder-night', 'thunder', 'unknown']
 SCRIPTS = ['Accent.lua', 'Bootstrap.lua', 'Calendar.lua', 'FetchQWeather.ps1', 'Json.lua', 'Launch.lua',
-           'Lunar.lua', 'Material.lua', 'QWeather.lua', 'Storage.lua', 'Weather.lua']
+           'Lunar.lua', 'Material.lua', 'QWeather.lua', 'Storage.lua', 'Weather.lua', 'WeatherCore.lua']
 ROOT_FILES = ['README.md', 'AGENT-INSTALL.md', 'LICENSE.txt', 'ATTRIBUTION.md', 'CHANGELOG.md', 'VERSION',
               'SOURCE-NOTES.json', 'VALIDATION.md', 'RELEASE-NOTES.md', '.gitignore', '.gitattributes']
 DOC_FILES = ['FEATURES.md', 'NETWORK-AND-PRIVACY.md', 'QWEATHER.md', 'TESTING.md',
              'MAINTAINING.md', 'INSTALL-UPGRADE.md', 'PACKAGING.md', 'VM-INSTALL-TEST.md']
-DEV_FILES = ['tools/build.py', 'tests/test_build.py', 'tests/test_upgrade.py']
+DEV_FILES = ['tools/build.py', 'tests/test_build.py', 'tests/test_upgrade.py', 'tests/run_lua_tests.lua',
+             'tests/lua/framework.lua', 'tests/lua/test_core.lua', 'tests/lua/test_qweather.lua',
+             'tests/lua/test_weather.lua', '.github/workflows/ci.yml', 'docs/IMPROVEMENT-PLAN.md']
 PREVIEW_FILES = ['docs/images/calendar.png', 'docs/images/weather.png']
 FIXED_TIME = (2026, 11, 4, 0, 0, 0)
 

@@ -10,6 +10,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 POWERSHELL = shutil.which('powershell.exe')
+ICACLS = shutil.which('icacls.exe')
 TEMP_PARENT = Path(os.environ.get('QINGLI_TEST_ROOT', str(ROOT / 'work/test-fixtures'))).resolve()
 
 def snap(root):
@@ -92,6 +93,34 @@ class UpgradeTests(unittest.TestCase):
         second = self.run_updater(True)
         self.assertEqual(second.returncode, 0, second.stderr)
         self.assertEqual(snap(self.skins.parent), after)
+
+    def test_mid_apply_failure_rolls_back_applied_files(self):
+        if not ICACLS:
+            self.skipTest('icacls.exe is needed to inject a mid-apply write failure')
+        shutil.copytree(self.package / 'Qingli', self.dest)
+        for relative in ['@Resources/Refined/Accent.lua', '@Resources/Refined/Bootstrap.lua',
+                         '@Resources/Refined/Calendar.lua', '@Resources/Refined/Weather.lua']:
+            (self.dest / relative).write_bytes(b'-- old managed code fixture\n')
+        target = self.dest / 'Widgets/Weather/Refined.ini'
+        target.write_bytes(b'old weather ini fixture')
+        identity = subprocess.run(
+            [POWERSHELL, '-NoLogo', '-NoProfile', '-NonInteractive', '-Command',
+             '[Security.Principal.WindowsIdentity]::GetCurrent().Name'],
+            capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=20, check=True).stdout.strip()
+        before = snap(self.skins.parent)
+        denied = subprocess.run([ICACLS, str(target), '/deny', identity + ':(WD)'],
+                                capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=20)
+        self.assertEqual(denied.returncode, 0, denied.stdout + denied.stderr)
+        try:
+            result = self.run_updater(True)
+        finally:
+            restored = subprocess.run([ICACLS, str(target), '/remove:d', identity],
+                                      capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=20)
+        self.assertEqual(restored.returncode, 0, restored.stdout + restored.stderr)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('ROLLED BACK', result.stdout, result.stderr)
+        self.assertIn('Apply failed', result.stderr, result.stdout)
+        self.assertEqual(snap(self.skins.parent), before)
 
     def test_corrupt_payload_fails_before_destination_writes(self):
         (self.package / 'Qingli/README.txt').write_bytes(b'tampered fixture')

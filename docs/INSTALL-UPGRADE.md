@@ -6,4 +6,4 @@
 
 人工安装先从 [Release](https://github.com/gzhzk/qingli-widgets/releases/tag/v0.1.0-beta.2) 下载 .rmskin 与 SHA256SUMS.txt，核对 SHA256，再使用官方 Rainmeter 安装器。安装器可能重启 Rainmeter，先保存布局和备份个人设置。
 
-Agent 安装或不希望退出整个 Rainmeter 时，使用 skin ZIP 与包内的 Install-Upgrade.ps1，按[仓库根目录的 Agent 安装说明](https://github.com/gzhzk/qingli-widgets/blob/main/AGENT-INSTALL.md)先校验和预览，再应用。该脚本只写所选 Skins/Qingli，不控制 Rainmeter 进程；升级仅刷新原已加载的晴历卡片。
+Agent 安装或不希望退出整个 Rainmeter 时，使用 skin ZIP 与包内的 Install-Upgrade.ps1，按[仓库根目录的 Agent 安装说明](https://github.com/gzhzk/qingli-widgets/blob/main/AGENT-INSTALL.md)先校验和预览，再应用。该脚本只写所选 Skins/Qingli，不控制 Rainmeter 进程；升级仅刷新原已加载的晴历卡片。若复制中途失败，会自动恢复已替换文件、移除本次新增内容并报告回滚结果。

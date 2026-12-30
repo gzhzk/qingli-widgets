@@ -137,10 +137,19 @@ Qingli/Widgets/Weather/Refined.ini
 
 ## 源码与构建
 
-使用 Python 3 运行以下命令，可在本地生成源码 ZIP、皮肤 ZIP 和校验文件：
+使用 Python 3.9 或更高版本运行以下命令，可在本地生成源码 ZIP、皮肤 ZIP 和校验文件：
 
 ```text
 python tools/build.py --output dist
 ```
 
 该命令不生成 `.rmskin`，也不会上传或发布安装包。开发与核验说明见 [维护说明](docs/MAINTAINING.md) 和 [验证记录](VALIDATION.md)。
+
+在仓库根目录运行自动回归测试（Lua 测试离线运行，不读取真实天气设置或凭据）：
+
+```text
+python -m unittest discover -s tests -v
+lua5.1 tests/run_lua_tests.lua
+```
+
+Windows 上可使用等价的 Lua 5.1 可执行文件；ZIP 安装升级测试需要 Windows PowerShell，在非 Windows 环境会自动跳过。
